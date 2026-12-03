@@ -31,6 +31,7 @@
     <ClCompile Include="src\Components\render_component.cc">
       <Filter>Components</Filter>
     </ClCompile>
+    <ClCompile Include="src\Particle.cc" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Levels\Level 1.h">
@@ -51,5 +52,6 @@
     <ClInclude Include="src\Framework\event.hh">
       <Filter>Framework</Filter>
     </ClInclude>
+    <ClInclude Include="src\Particle.hh" />
   </ItemGroup>
 </Project>

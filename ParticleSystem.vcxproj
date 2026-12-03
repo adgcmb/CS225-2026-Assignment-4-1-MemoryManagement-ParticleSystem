@@ -25,6 +25,7 @@
     <ClCompile Include="src\Framework\entity.cc" />
     <ClCompile Include="src\Levels\Level 1.cpp" />
     <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\Particle.cc" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Framework\event.hh" />
@@ -33,6 +34,7 @@
     <ClInclude Include="src\Framework\component.hh" />
     <ClInclude Include="src\Framework\entity.hh" />
     <ClInclude Include="src\Levels\Level 1.h" />
+    <ClInclude Include="src\Particle.hh" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>

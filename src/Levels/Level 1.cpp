@@ -1,7 +1,12 @@
 #include <AEEngine.h>
 #include <imgui/imgui.h>
 #include "Level 1.h"
+#include "../Particle.hh"
 
+static const int MAX_PARTICLES = 1000;
+static const int PARTICLES_PER_FRAME = 15;
+
+static Particle* particles[MAX_PARTICLES] = {};
 
 int mode = 0;
 
@@ -23,6 +28,41 @@ void Level_1_Update()
 	KeyboardInput();
 	bool guiActive = ShowFrameworkMenu();
 
+	float dt = ImGui::GetIO().DeltaTime;
+
+	AEVec2 mouse = AEGetMouseData().position;
+
+	// Update and delete particles
+	for (int i = 0; i < MAX_PARTICLES; ++i)
+	{
+		if (particles[i] != nullptr)
+		{
+			particles[i]->Update(dt);
+
+			if (particles[i]->IsDead())
+			{
+				delete particles[i];
+				particles[i] = nullptr;
+			}
+		}
+	}
+
+	// Create new particles
+	int created = 0;
+
+	for (int i = 0; i < MAX_PARTICLES; ++i)
+	{
+		if (particles[i] == nullptr)
+		{
+			particles[i] = new Particle(mouse.x, mouse.y, AE_COLORS_YELLOW, 150.0f, 1.0f);
+
+			created++;
+
+			if (created == PARTICLES_PER_FRAME)
+				break;
+		}
+	}
+
 }
 
 void Level_1_Render()
@@ -31,11 +71,27 @@ void Level_1_Render()
 	AEGfxSetClearColor(AEGfxColor(0, 0, 0));
 	AEGfxClearBuffer();
 
+	for (int i = 0; i < MAX_PARTICLES; ++i)
+	{
+		if (particles[i] != nullptr)
+		{
+			particles[i]->Draw();
+		}
+	}
+
 }
 
 void Level_1_Free()
 {
 	// Clean up particle system
+	for (int i = 0; i < MAX_PARTICLES; ++i)
+	{
+		if (particles[i] != nullptr)
+		{
+			delete particles[i];
+			particles[i] = nullptr;
+		}
+	}
 
 }
 
