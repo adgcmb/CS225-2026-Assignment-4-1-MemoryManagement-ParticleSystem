@@ -3,9 +3,12 @@
 #include "Level 1.h"
 #include "../Particle.hh"
 
+// Maximum number of active particles.
 static const int MAX_PARTICLES = 1000;
+// Maximum number of particles created each frame.
 static const int PARTICLES_PER_FRAME = 15;
 
+// Store particle pointers, initially all set to nullptr.
 static Particle* particles[MAX_PARTICLES] = {};
 
 int mode = 0;
@@ -24,12 +27,13 @@ void Level_1_Init()
 
 void Level_1_Update()
 {
-	// core keyboard shortcuts and GUI, do not delete this code!
 	KeyboardInput();
 	bool guiActive = ShowFrameworkMenu();
 
+	// Get the time elapsed since the previous frame.
 	float dt = ImGui::GetIO().DeltaTime;
 
+	// Get the mouse position to use as the particle spawn position.
 	AEVec2 mouse = AEGetMouseData().position;
 
 	// Update and delete particles
@@ -37,8 +41,10 @@ void Level_1_Update()
 	{
 		if (particles[i] != nullptr)
 		{
+			// Update the position and lifetime of the active particle.
 			particles[i]->Update(dt);
 
+			// Remove expired particles and make their slots available.
 			if (particles[i]->IsDead())
 			{
 				delete particles[i];
@@ -48,18 +54,25 @@ void Level_1_Update()
 	}
 
 	// Create new particles
+	// Count how many particles have been created this frame.
 	int created = 0;
 
 	for (int i = 0; i < MAX_PARTICLES; ++i)
 	{
+		// Find an empty slot for a new particle.
 		if (particles[i] == nullptr)
 		{
+			// Spawn a yellow particle at the mouse with speed 150 and lifetime 1 second.
 			particles[i] = new Particle(mouse.x, mouse.y, AE_COLORS_YELLOW, 150.0f, 1.0f);
 
+			// Increase the number of particles created this frame.
 			created++;
 
+			// Stop spawning once the per-frame limit is reached.
 			if (created == PARTICLES_PER_FRAME)
+			{
 				break;
+			}
 		}
 	}
 
@@ -67,7 +80,6 @@ void Level_1_Update()
 
 void Level_1_Render()
 {
-	// clear frame buffer, do not delete this code
 	AEGfxSetClearColor(AEGfxColor(0, 0, 0));
 	AEGfxClearBuffer();
 
@@ -75,6 +87,7 @@ void Level_1_Render()
 	{
 		if (particles[i] != nullptr)
 		{
+			// Draw the particle if its slot is occupied.
 			particles[i]->Draw();
 		}
 	}
@@ -113,7 +126,6 @@ bool ShowFrameworkMenu()
 	bool isGuiActive = false;
 	mode = 0;
 
-	// show File options 
 	if (ImGui::BeginMainMenuBar())
 	{
 		if (ImGui::BeginMenu("Mode")) {
